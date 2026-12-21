@@ -3,7 +3,15 @@
 import argparse
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('pages',type=int)
-p.add_argument('page_bytes',type=int)
+def parse_page_size(text):
+    for suffix in ('KiB', 'kB'):
+        if text.endswith(suffix):
+            return int(text[:-len(suffix)]) * 1024
+    return int(text)
+
+
+p.add_argument('page_bytes', type=parse_page_size,
+               help='Bytes or a Linux page size such as 4KiB or "4 kB"')
 a = p.parse_args()
 if a.pages<0 or a.page_bytes<1 or a.page_bytes & (a.page_bytes-1):
     p.error('Use nonnegative pages and a power of two page size')

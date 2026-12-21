@@ -15,6 +15,18 @@ class Cases(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout.strip(), expected)
 
+    def test_input_boundaries(self):
+        self.check(['256', '4 kB'], '', '1048576 bytes (1.000 MiB)')
+        self.check(['16', '64KiB'], '', '1048576 bytes (1.000 MiB)')
+        result = subprocess.run(
+            [sys.executable, SCRIPT, *['16', '5KiB']], input='',
+            capture_output=True, text=True, timeout=5,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertTrue(result.stderr.strip())
+        self.assertEqual(result.stdout.strip(), '')
+
     def test_examples(self):
         self.check(['16', '65536'], '', '1048576 bytes (1.000 MiB)')
         self.check(['16', '5000'], '', None)
