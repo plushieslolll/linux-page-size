@@ -16,6 +16,20 @@ python3 linux-page-size.py 4096 4096
 16777216 bytes (16.000 MiB)
 ```
 
+## JSON Lines
+
+Write exact page and byte counts as newline-delimited JSON for use in scripts. The default text output stays unchanged.
+
+```sh
+python3 linux-page-size.py --jsonl 4096 4096
+```
+
+First output record
+
+```json
+{"pages": 4096, "page_bytes": 4096, "total_bytes": 16777216}
+```
+
 ## Test
 
 Run `python3 test_cli.py` to check the command line examples.
